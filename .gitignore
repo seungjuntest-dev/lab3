@@ -1,0 +1,16 @@
+# 빌드 결과물
+task2_thread/thread_basic
+task3_bounded_buffer/bounded_buffer
+task4_hello_turn/hello_turn
+task5_socket/tcp_server
+task5_socket/tcp_client
+task5_socket/udp_server
+task5_socket/udp_client
+task6_chat/chat_server
+task6_chat/chat_client
+task7_webserver/webserver
+task7_webserver/cgi-bin/form.cgi
+task8_gui/gtk_hello
+task8_gui/gtk_widgets
+task9_editor/editor
+*.o
