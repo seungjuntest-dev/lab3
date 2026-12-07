@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Lab3 Web Server</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Lab3 간단한 웹 서버</h1>
+  <p>TCP 소켓으로 직접 구현한 HTTP 서버입니다. 아래 기능을 시험해 볼 수 있습니다.</p>
+
+  <h2>1. GET - 정적 파일</h2>
+  <ul>
+    <li><a href="/hello.txt">/hello.txt</a> (text/plain)</li>
+    <li><a href="/nothing.html">/nothing.html</a> (없는 파일 → 404)</li>
+  </ul>
+
+  <h2>2. GET - CGI (쿼리 스트링)</h2>
+  <form action="/cgi-bin/hello.cgi" method="get">
+    이름: <input name="name" value="홍길동">
+    <button type="submit">GET 전송</button>
+  </form>
+
+  <h2>3. POST - CGI (C 로 작성한 CGI 가 본문을 파싱)</h2>
+  <form action="/cgi-bin/form.cgi" method="post">
+    이름: <input name="name" value="홍길동"><br>
+    학번: <input name="id" value="20261234"><br>
+    메시지: <textarea name="msg">안녕하세요 & 반갑습니다!</textarea><br>
+    <button type="submit">POST 전송</button>
+  </form>
+
+  <h2>4. POST - CGI 계산기 (쉘 스크립트)</h2>
+  <form action="/cgi-bin/calc.cgi" method="post">
+    <input name="a" value="12" size="5">
+    <select name="op">
+      <option value="add">+</option><option value="sub">-</option>
+      <option value="mul">*</option><option value="div">/</option>
+    </select>
+    <input name="b" value="5" size="5">
+    <button type="submit">계산</button>
+  </form>
+
+  <h2>5. POST - 서버 내장 핸들러</h2>
+  <form action="/echo" method="post">
+    <input name="text" value="raw body">
+    <button type="submit">/echo 로 POST</button>
+  </form>
+</body>
+</html>
